@@ -10,7 +10,6 @@ import { createElement, $, escapeHtml } from '../utils/dom.js';
 import { cartService } from '../services/cartService.js';
 import { authService } from '../services/authService.js';
 import { consumeAuthAction } from '../auth/customerAuth.js';
-import { customerSupportChat } from '../chat/customerChat.js';
 import { themeService } from '../services/themeService.js';
 import { BRAND_LOGO_URL, PAGES, STOREFRONT_HOME } from '../config/navigation.js';
 
@@ -163,22 +162,8 @@ export const renderNavbar = (container, { activeTab = 'menu', onOpenCart, onSign
     }
   });
 
-  // Setup Contact click -> Open Human Support Chat
-  $('#capsule-link-contact', container)?.addEventListener('click', (e) => {
-    e.preventDefault();
-    try {
-      customerSupportChat.open();
-    } catch (err) {
-      console.warn('[Chat] Open notice:', err);
-    }
-  });
-
   // Setup Dynamic Auth state rendering
   setupAuthUI(container, { profileUrl, ordersUrl, onSignIn });
-
-  customerSupportChat.init();
-  if (consumeAuthAction('support')) customerSupportChat.open();
-
 };
 
 const setupAuthUI = (container, { profileUrl, ordersUrl, onSignIn }) => {

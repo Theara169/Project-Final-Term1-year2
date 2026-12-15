@@ -1,6 +1,5 @@
 import { $, escapeHtml } from '../utils/dom.js';
 import { BRAND_LOGO_URL, PAGES, STOREFRONT_HOME } from '../config/navigation.js';
-import { customerSupportChat } from '../chat/customerChat.js';
 import { closeModal, openModal } from './modal.js';
 
 const policies = {
@@ -34,7 +33,6 @@ export const renderFooter = container => {
           <p class="footer-contact-row">2nd Bridge Prek Leap, National Road Number 6, Phnom Penh 12252</p>
           <a class="footer-nav-link" href="tel:+85585556558">085 556 558</a>
           <a class="footer-nav-link" href="mailto:pantastic168@gmail.com">pantastic168@gmail.com</a>
-          <button type="button" class="footer-link-button" data-support-chat>Open support chat</button>
         </section>
       </div>
       <div class="footer-bottom-bar">
@@ -48,7 +46,6 @@ export const renderFooter = container => {
     </div>
   </div>`;
 
-  $('[data-support-chat]', container).addEventListener('click', () => customerSupportChat.open());
   container.addEventListener('click', event => {
     const policy = policies[event.target.closest('[data-policy]')?.dataset.policy];
     if (!policy) return;
