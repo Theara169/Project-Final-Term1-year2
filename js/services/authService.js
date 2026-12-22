@@ -24,27 +24,9 @@ for (const key of [STORAGE_KEYS.TOKEN, STORAGE_KEYS.USER]) {
   storage.remove(key);
 }
 
-const ADMIN_EMAILS = new Set(['keotheara290@gmail.com']);
-
-const isClerkAdminUser = (clerkUser) => {
-  if (!clerkUser) return false;
-  if (clerkUser.publicMetadata?.role === 'admin') return true;
-  if (
-    Array.isArray(clerkUser.organizationMemberships) &&
-    clerkUser.organizationMemberships.some((m) => m.role === 'org:admin')
-  ) {
-    return true;
-  }
-  const primaryEmail = (clerkUser.primaryEmailAddress?.emailAddress || '').trim().toLowerCase();
-  if (primaryEmail && ADMIN_EMAILS.has(primaryEmail)) return true;
-  if (
-    Array.isArray(clerkUser.emailAddresses) &&
-    clerkUser.emailAddresses.some((e) => ADMIN_EMAILS.has((e.emailAddress || '').trim().toLowerCase()))
-  ) {
-    return true;
-  }
-  return false;
-};
+// Academic Team Review Mode: any signed-in Clerk user can access the Admin UI
+// to review and test the dashboard. Production apps must enforce RBAC on a backend.
+const isClerkAdminUser = (clerkUser) => Boolean(clerkUser);
 
 export const authService = {
   /**
