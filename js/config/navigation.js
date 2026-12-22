@@ -12,6 +12,10 @@ const detailPage = `${APP_BASE}pages/product-detail.html`;
 const checkoutPage = `${APP_BASE}pages/checkout.html`;
 const cartPage = `${APP_BASE}pages/cart.html`;
 
+const adminPages = new Set([
+  `${APP_BASE}pages/admin/dashboard.html`,
+]);
+
 const browsingPages = new Set([
   APP_BASE,
   STOREFRONT_HOME,
@@ -21,9 +25,10 @@ const browsingPages = new Set([
   cartPage,
   checkoutPage,
   detailPage,
+  ...adminPages,
 ]);
 
-export const isAdminDestination = () => false;
+export const isAdminDestination = value => adminPages.has(value);
 const orderId = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const orderNumber = /^CCC-[0-9]{8}-[A-Z0-9]{1,12}$/i;
 
@@ -32,7 +37,8 @@ export const safeReturnTo = value => {
   const [path, query, extra] = value.split('?');
   if (extra !== undefined) return null;
   if (query === undefined) {
-    return [APP_BASE, STOREFRONT_HOME, PAGES.profile, PAGES.orders, checkoutPage].includes(path) ? path : null;
+    return [APP_BASE, STOREFRONT_HOME, PAGES.profile, PAGES.orders, checkoutPage].includes(path) ||
+      isAdminDestination(path) ? path : null;
   }
 
   const entries = [...new URLSearchParams(query)];
