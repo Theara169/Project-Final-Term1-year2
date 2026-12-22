@@ -1,4 +1,4 @@
-// js/services/inventoryService.js
+
 
 const API_BASE_URL = '/api'; // Update this to match your backend base URL
 const USE_MOCK = true; // Set to false once your backend API is ready
