@@ -1,4 +1,4 @@
-﻿const chartDate = (value, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' })
+const chartDate = (value, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' })
   .format(new Date(value + 'Z'));
 
 export const bucketLabel = (bucket, grain) => chartDate(bucket, grain === 'hour'
